@@ -1,5 +1,5 @@
 // Use explicit environment variable or direct backend URL with fallback
-const API_BASE = import.meta.env.VITE_API_BASE_URL || (
+export const API_BASE = import.meta.env.VITE_API_BASE_URL || (
   window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
     ? 'http://localhost:8000/api'
     : '/api'
@@ -102,5 +102,18 @@ export async function fetchAuthStatus() {
 export async function resetDemoState() {
   const res = await fetch(`${API_BASE}/auth/demo/reset`, { method: 'POST' });
   if (!res.ok) throw new Error('Failed to reset demo data');
+  return res.json();
+}
+
+export async function saveGoogleCredentials(clientId, clientSecret) {
+  const res = await fetch(`${API_BASE}/auth/google/credentials`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      client_id: clientId,
+      client_secret: clientSecret,
+    }),
+  });
+  if (!res.ok) throw new Error('Failed to save Google credentials');
   return res.json();
 }

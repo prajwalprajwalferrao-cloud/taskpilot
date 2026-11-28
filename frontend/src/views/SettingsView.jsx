@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { API_BASE, saveGoogleCredentials } from '../services/api';
 import {
   Settings as SettingsIcon,
   Key,
@@ -29,16 +30,7 @@ export default function SettingsView() {
 
     setIsSavingGoogle(true);
     try {
-      const res = await fetch('/api/auth/google/credentials', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          client_id: googleClientId.trim(),
-          client_secret: googleClientSecret.trim(),
-        }),
-      });
-      if (!res.ok) throw new Error('Failed to save Google credentials');
-      const data = await res.json();
+      await saveGoogleCredentials(googleClientId.trim(), googleClientSecret.trim());
       addToast('success', 'Google Configured', 'Google Client ID saved. OAuth connection ready.');
     } catch (err) {
       addToast('error', 'Configuration Error', err.message);
@@ -49,7 +41,7 @@ export default function SettingsView() {
 
   const handleConnectGoogle = async () => {
     try {
-      const res = await fetch('http://localhost:8000/api/auth/google/url');
+      const res = await fetch(`${API_BASE}/auth/google/url`);
       const data = await res.json();
       if (data.auth_url) {
         window.location.href = data.auth_url;
@@ -57,7 +49,7 @@ export default function SettingsView() {
         addToast('warning', 'OAuth Configuration', data.message || 'Please configure Google Client ID');
       }
     } catch (err) {
-      window.location.href = 'http://localhost:8000/api/auth/google/login';
+      window.location.href = `${API_BASE}/auth/google/login`;
     }
   };
 
