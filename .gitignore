@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+*/node_modules/
+venv/
+*/venv/
+env/
+ENV/
+
+# Environment variables & secrets
+.env
+*.env
+!.env.example
+backend/.env
+frontend/.env.local
+
+# Python caches
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*/.pytest_cache/
+
+# Build outputs
+dist/
+frontend/dist/
+build/
+*.egg-info/
+
+# Logs
+*.log
+
+# OS & Editor
+.DS_Store
+*/.DS_Store
+Thumbs.db
+.vscode/
+.idea/
